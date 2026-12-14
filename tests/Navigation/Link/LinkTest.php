@@ -12,14 +12,13 @@
 namespace Feskol\Bundle\NavigationBundle\Tests\Navigation\Link;
 
 use Feskol\Bundle\NavigationBundle\Navigation\Link\Link;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class LinkTest extends TestCase
 {
-    /**
-     * @dataProvider getTestData
-     */
+    #[DataProvider('getTestData')]
     public function testSetters(string $setter, mixed $value, string $getter, mixed $expected): void
     {
         $link = new Link();

@@ -15,13 +15,12 @@ use Feskol\Bundle\NavigationBundle\Navigation\Attribute\Navigation;
 use Feskol\Bundle\NavigationBundle\Tests\Fixtures\Navigation\Attribute\FooActiveAsLinkNavigation;
 use Feskol\Bundle\NavigationBundle\Tests\Fixtures\Navigation\Attribute\FooNavigation;
 use Feskol\Bundle\NavigationBundle\Tests\Fixtures\Navigation\Attribute\FooTemplateNavigation;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class NavigationTest extends TestCase
 {
-    /**
-     * @dataProvider getTestData
-     */
+    #[DataProvider('getTestData')]
     public function testLoadFromAttribute(
         string $className,
         string $getter,

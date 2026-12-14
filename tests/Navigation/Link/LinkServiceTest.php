@@ -90,8 +90,8 @@ class LinkServiceTest extends TestCase
             '_route_params' => $currentRouteParams,
         ]));
 
-        $urlGenerator = $this->createMock(UrlGeneratorInterface::class);
-        $urlGenerator->expects($this->any())
+        $urlGenerator = $this->createStub(UrlGeneratorInterface::class);
+        $urlGenerator
             ->method('generate')
             ->willReturn($urlGenerateResult);
 

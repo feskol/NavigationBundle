@@ -16,6 +16,7 @@ use Feskol\Bundle\NavigationBundle\FeskolNavigationBundle;
 use Feskol\Bundle\NavigationBundle\Navigation\NavigationRegistry;
 use Feskol\Bundle\NavigationBundle\Tests\Fixtures\Navigation\Attribute\FooNavigation;
 use Feskol\Bundle\NavigationBundle\Tests\Fixtures\Navigation\Processor\TestNavigationProcessor;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
@@ -31,9 +32,8 @@ class FeskolNavigationBundleTest extends TestCase
     {
         $bundle = new FeskolNavigationBundle();
 
-        $definition = $this->createMock(DefinitionConfigurator::class);
+        $definition = $this->createStub(DefinitionConfigurator::class);
         $definition
-            ->expects($this->any())
             ->method('rootNode')
             ->willReturn((new TreeBuilder('feskol_navigation'))->getRootNode());
 
@@ -110,9 +110,7 @@ class FeskolNavigationBundleTest extends TestCase
         $this->assertTrue($fooNav->hasTag('feskol_navigation.navigation'));
     }
 
-    /**
-     * @dataProvider getClassRegistrationTests
-     */
+    #[DataProvider('getClassRegistrationTests')]
     public function testLoadExtensionInterfaceRegistration(
         string $interfaceClass,
         string $expectedAliasId,
