@@ -13,3 +13,6 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # This is a library: extend multi-version ranges (e.g. "^7.4 || ^8.0")
+    # instead of replacing them with only the newest major.
+    versioning-strategy: "widen"
