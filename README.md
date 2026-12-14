@@ -68,5 +68,5 @@ bundle:
 
 The current version of this bundle has the following requirements:
 
-* PHP `8.1` or newer is required
-* Symfony `6.1` or newer is required
+* PHP `8.2` or newer is required
+* Symfony `6.4`, `7.4` or `8.x` is required

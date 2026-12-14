@@ -3,6 +3,9 @@ name: Tests
 on:
   pull_request:
   push:
+  # Weekly run to catch breakage from newly released dependencies
+  schedule:
+    - cron: '0 6 * * 1'
 
 jobs:
   composer-validate:
@@ -34,11 +37,9 @@ jobs:
       matrix:
         include:
           - description: 'Lowest dependencies'
-            php: '8.1'
+            php: '8.2'
             composer_option: '--prefer-lowest'
 
-          - description: 'PHP-version test'
-            php: '8.1'
           - description: 'PHP-version test'
             php: '8.2'
           - description: 'PHP-version test'
@@ -47,16 +48,20 @@ jobs:
             php: '8.4'
           - description: 'PHP-version test'
             php: '8.5'
-          - description: 'Symfony 6.1'
-            php: '8.1'
-            symfony: 6.1.*
-          - description: 'Symfony 7'
-            php: '8.4'
-            symfony: ^7.4
-            dev: true
+          - description: 'PHP-version test'
+            php: '8.6'
+          - description: 'Symfony 6.4'
+            php: '8.2'
+            symfony: 6.4.*
+          - description: 'Symfony 7.4'
+            php: '8.3'
+            symfony: 7.4.*
+          - description: 'Symfony 8'
+            php: '8.6'
+            symfony: 8.*
 
           - description: 'Dev dependencies'
-            php: '8.4'
+            php: '8.6'
             dev: true
 
     name: PHP ${{ matrix.php }} tests (${{ matrix.description }})
